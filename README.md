@@ -1,6 +1,19 @@
-# AIBoMGen CLI: Demo Dashboard
+# AIBoMGen CLI: Dashboard
 
-A demo showcasing the [AIBoMGen CLI](https://github.com/idlab-discover/aibomgen-cli) library (v0.2.1). It consists of a lightweight Go REST API backed by the library and a Next.js web dashboard that lets users generate, validate, assess, and merge AI Bills of Materials (AIBOMs).
+A fully static web dashboard for [AIBoMGen CLI](https://github.com/idlab-discover/aibomgen-cli) **v0.3.0**. The CLI's Go library is compiled to WebAssembly and runs in your browser, so the site can be hosted on GitHub Pages with no backend.
+
+- Your BOM files never leave your machine.
+- Model and dataset metadata, and Hugging Face security scan results, are fetched straight from your browser to the Hugging Face Hub (or the endpoint you set). An optional HF token is only sent there.
+
+| Tab | CLI equivalent |
+|---|---|
+| Generate | `aibomgen-cli generate` (model IDs incl. `org/name@revision`, security scan, JSON/XML, spec version) |
+| Completeness | `aibomgen-cli completeness` |
+| Validate | `aibomgen-cli validate` (CycloneDX JSON schema, bom-ref checks, `--strict`, `--fail-severity`, `--min-score`) |
+| Merge AIBOMs + SBOM | `aibomgen-cli merge` (deduplication, vulnerabilities kept) |
+| Vulnerability Scan | `aibomgen-cli vuln-scan` (optionally writes findings into the BOM) |
+
+`scan` (needs a source directory) and `enrich` (interactive, internal to the CLI) are not in the dashboard yet; they will follow once aibomgen-cli exposes them as a library API.
 
 ## AIBoMGen Ecosystem
 
@@ -14,57 +27,36 @@ This repository is part of the broader AIBoMGen ecosystem for generating, analyz
 | [AIBoMGen](https://github.com/idlab-discover/AIBoMGen) | Proof of concept research repository |
 | [AIBoMGen Experiments](https://github.com/idlab-discover/AIBoMGen-experiments) | Experimental evaluations of [AIBoMGen](https://github.com/idlab-discover/AIBoMGen)|
 
-## Running the demo
+## Development
 
-### 1. Start the API (Go)
-
-From the repository root:
+Requirements: Go 1.27.1 or newer (required by aibomgen-cli v0.3.0), Node.js 24, `make`.
 
 ```bash
-go run .
+make dev      # build engine/ to web/public/aibomgen.wasm, then start Vite on http://localhost:5173
+make test     # Go tests for the engine (native, no browser)
+make build    # production build in web/dist
+make preview  # build and serve web/dist
 ```
 
-The API will be available at `http://localhost:8080`.
+### Layout
 
-### 2. Start the frontend (Next.js)
+| Path | Contents |
+|---|---|
+| [`engine/`](engine/) | Go module compiled to WebAssembly. [`engine/core`](engine/core/) wraps the public `pkg/aibomgen/*` packages of aibomgen-cli behind a JSON API (plain Go, tested natively); [`engine/main.go`](engine/main.go) exposes it to JavaScript as `aibomgenCall(op, requestJSON, onProgress)`. |
+| [`web/`](web/) | Vite + React + Tailwind + shadcn/ui single-page app. The engine runs in a Web Worker ([`web/src/engine/`](web/src/engine/)). |
+| [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | Tests, builds and deploys `web/dist` to GitHub Pages on every push to `main`. |
+
+### Upgrading aibomgen-cli
 
 ```bash
-cd webapp/demo
-npm install
+cd engine && go get github.com/idlab-discover/aibomgen-cli@<version> && go mod tidy && cd .. && make test build
 ```
 
-**Development** (hot-reload):
+The version shown in the dashboard header comes from the Go build info, so it updates automatically.
 
-```bash
-npm run dev
-```
+### Deployment
 
-**Production**:
-
-```bash
-npm run build
-npm run start
-```
-
-The frontend will be available at `http://localhost:3000`.
-
-## Updating Swagger docs
-
-Swagger documentation is generated from annotations in [`main.go`](main.go) and the handler files in [`internal/handlers/`](internal/handlers/) using [swaggo/swag](https://github.com/swaggo/swag).
-
-After editing any `@Summary`, `@Description`, `@Param`, `@Success`, `@Router`, or other Swag annotations, regenerate the docs from the repository root:
-
-```bash
-# Install the swag CLI (once)
-go install github.com/swaggo/swag/cmd/swag@latest
-
-# Regenerate docs/docs.go, docs/swagger.json, docs/swagger.yaml
-swag init
-```
-
-The Swagger UI is served at `http://localhost:8080/swagger/index.html` when the API is running.
-
-> **Note:** `json.RawMessage` fields must include a `swaggertype` struct tag (e.g. `` `json:"bom" swaggertype:"object"` ``) so `swag` can resolve them. Without it `swag init` will fail with a *cannot find type definition* error.
+The site uses relative asset paths, so it works from any sub-path such as `https://<org>.github.io/aibomgen-cli-dashboard/`. To turn on deployment once, open the repository's **Settings → Pages** and set **Source** to **GitHub Actions**.
 
 ## Contact
 
