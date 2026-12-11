@@ -45,7 +45,7 @@ This repository is part of the broader AIBoMGen ecosystem for generating, analyz
 
 ## Development
 
-Requirements: Go 1.27.1 or newer (required by aibomgen-cli v0.3.0; `go` fetches the pinned patched toolchain from `engine/go.mod` itself), Node.js 24, `make`.
+Requirements: Go 1.27.1 or newer (required by aibomgen-cli v0.3.0; `go` fetches the pinned patched toolchain from `engine/go.mod` itself), Node.js 26 (LTS), `make`.
 
 ```bash
 make dev      # build engine/ to web/public/aibomgen.wasm, then start Vite on http://localhost:5173

@@ -11,7 +11,7 @@ Thanks for contributing.
 
 ## Development Setup
 
-Requirements: Go (version in [`engine/go.mod`](engine/go.mod)), Node.js 24, `make`.
+Requirements: Go (version in [`engine/go.mod`](engine/go.mod)), Node.js 26 (LTS), `make`.
 
 ```bash
 make dev      # build the WebAssembly engine, then start Vite on http://localhost:5173
