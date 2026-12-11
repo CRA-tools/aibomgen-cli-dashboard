@@ -3,3 +3,6 @@ dist
 # build outputs of `make wasm`
 public/aibomgen.wasm
 public/wasm_exec.js
+coverage/
+test-results/
+playwright-report/

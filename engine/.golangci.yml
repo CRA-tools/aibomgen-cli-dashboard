@@ -1,0 +1,38 @@
+version: "2"
+
+linters:
+  default: none
+  enable:
+    - errcheck       # unchecked errors
+    - govet          # go vet passes
+    - staticcheck    # broad static analysis (SA, S, ST, S1 families includes gosimple)
+    - unused         # unexported identifiers never used
+    - ineffassign    # assignments whose value is never read
+    - bodyclose      # HTTP response body not closed
+    - noctx          # HTTP requests without context
+    - godot          # comments should end with a period
+
+  settings:
+    godot:
+      scope: toplevel   # only top-level declarations (doc comments)
+      period: true
+
+  exclusions:
+    rules:
+      # Ignoring Close() errors on defer is idiomatic Go the body is already consumed.
+      - linters: [errcheck]
+        text: "Error return value of `(.*\\.Close|.*\\.Body\\.Close)` is not checked"
+
+      # QF1012 is a stylistic quick-fix suggestion (WriteString+Sprintf to Fprintf).
+      # The code is correct as written; suppressing globally to avoid churn.
+      - linters: [staticcheck]
+        text: "QF1012:"
+
+issues:
+  max-issues-per-linter: 30
+  max-same-issues: 5
+
+formatters:
+  enable:
+    - gofmt
+    - goimports

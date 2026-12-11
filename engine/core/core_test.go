@@ -2,6 +2,8 @@ package core
 
 import (
 	"encoding/json"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"strings"
 	"testing"
@@ -11,7 +13,7 @@ import (
 )
 
 // dummyAIBOM returns the fully populated offline BOM the CLI uses in dummy mode.
-func dummyAIBOM(t *testing.T) string {
+func dummyAIBOM(t testing.TB) string {
 	t.Helper()
 	boms, err := generator.BuildDummyBOM()
 	if err != nil || len(boms) == 0 {
@@ -24,7 +26,7 @@ func dummyAIBOM(t *testing.T) string {
 	return s
 }
 
-func readFixture(t *testing.T, name string) string {
+func readFixture(t testing.TB, name string) string {
 	t.Helper()
 	b, err := os.ReadFile("testdata/" + name)
 	if err != nil {
@@ -135,5 +137,36 @@ func TestOutputName(t *testing.T) {
 	}
 	if got := sanitizeFileName("org/m@v1.0"); got != "org_m_v1.0" {
 		t.Errorf("sanitize = %q", got)
+	}
+}
+
+// A Hugging Face endpoint that knows no models: Generate must report the model
+// as skipped with the fetch error, and VulnScan must flag each component as
+// failed instead of clean.
+func TestHFFailuresAreReported(t *testing.T) {
+	srv := httptest.NewServer(http.NotFoundHandler())
+	defer srv.Close()
+	hf := HFOptions{BaseURL: srv.URL, TimeoutSeconds: 5}
+
+	g, err := Generate(GenerateRequest{HFOptions: hf, ModelIDs: []string{"org/missing@main"}}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(g.BOMs) != 0 || len(g.Skipped) != 1 || g.Skipped[0].ModelRef != "org/missing@main" ||
+		!strings.Contains(g.Skipped[0].Reason, "not found") {
+		t.Fatalf("unexpected generate result %+v", g)
+	}
+
+	v, err := VulnScan(VulnScanRequest{HFOptions: hf, BOM: dummyAIBOM(t)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(v.Components) == 0 {
+		t.Fatal("dummy BOM should have components to scan")
+	}
+	for _, c := range v.Components {
+		if c.Error == "" {
+			t.Fatalf("component %s: expected a scan error, got %+v", c.ModelID, c)
+		}
 	}
 }

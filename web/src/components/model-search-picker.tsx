@@ -19,6 +19,8 @@ import { cn } from "@/lib/utils";
 interface ModelSearchPickerProps {
   selectedIds: string[];
   onChange: (ids: string[]) => void;
+  /** HF endpoint to search; empty uses the public Hub. */
+  baseUrl?: string;
 }
 
 function formatCount(n?: number): string {
@@ -28,11 +30,11 @@ function formatCount(n?: number): string {
   return String(n);
 }
 
-export function ModelSearchPicker({ selectedIds, onChange }: ModelSearchPickerProps) {
+export function ModelSearchPicker({ selectedIds, onChange, baseUrl }: ModelSearchPickerProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   // Search by repo ID only; a typed "@revision" is kept when the ID is added manually.
-  const { results, isLoading } = useHFSearch(query.split("@")[0]);
+  const { results, isLoading } = useHFSearch(query.split("@")[0], baseUrl);
 
   function toggle(id: string) {
     if (selectedIds.includes(id)) {
@@ -76,7 +78,7 @@ export function ModelSearchPicker({ selectedIds, onChange }: ModelSearchPickerPr
             className="w-full justify-between font-normal"
           >
             <span className="flex items-center gap-2 text-muted-foreground">
-              Select Hugging Face models…
+              Select Hugging Face models
             </span>
             <ChevronsUpDown className="h-4 w-4 shrink-0 opacity-50" />
           </Button>
@@ -90,7 +92,7 @@ export function ModelSearchPicker({ selectedIds, onChange }: ModelSearchPickerPr
         >
           <Command shouldFilter={false}>
             <CommandInput
-              placeholder="Search by model name, organisation…"
+              placeholder="Search by model name, organisation"
               value={query}
               onValueChange={setQuery}
             />
@@ -98,7 +100,7 @@ export function ModelSearchPicker({ selectedIds, onChange }: ModelSearchPickerPr
               {isLoading && (
                 <div className="flex items-center justify-center gap-2 py-6 text-sm text-muted-foreground">
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  Searching…
+                  Searching
                 </div>
               )}
 
@@ -118,8 +120,7 @@ export function ModelSearchPicker({ selectedIds, onChange }: ModelSearchPickerPr
                         className="flex items-center gap-2 py-2"
                       >
                         <Check
-                          className={cn("h-4 w-4 shrink-0", selected ? "opacity-100" : "opacity-0")}
-                          style={{ color: selected ? "#19224d" : undefined }}
+                          className={cn("h-4 w-4 shrink-0 text-primary", selected ? "opacity-100" : "opacity-0")}
                         />
                         <div className="flex flex-1 min-w-0 flex-col gap-0.5">
                           <span className="font-mono text-sm truncate">{model.id}</span>
@@ -170,7 +171,7 @@ export function ModelSearchPicker({ selectedIds, onChange }: ModelSearchPickerPr
 
               {!queryTrimmed && (
                 <div className="py-6 text-center text-sm text-muted-foreground">
-                  Start typing to search the Hugging Face Hub…
+                  Start typing to search the Hugging Face Hub
                 </div>
               )}
             </CommandList>
@@ -180,16 +181,15 @@ export function ModelSearchPicker({ selectedIds, onChange }: ModelSearchPickerPr
 
       {/* Selected model list */}
       {selectedIds.length > 0 && (
-        <div className="rounded-md border divide-y" style={{ borderColor: "#dde3ea" }}>
+        <div className="rounded-md border divide-y">
           {selectedIds.map((id, i) => (
             <div
               key={id}
-              className="flex items-center justify-between gap-2 px-3 py-2 text-sm"
+              className="flex items-center justify-between gap-2 px-4 py-3 text-sm"
             >
               <span className="flex items-center gap-2 min-w-0">
                 <span
-                  className="text-xs font-medium shrink-0 w-5 text-center rounded"
-                  style={{ color: "#58595B" }}
+                  className="text-xs font-medium shrink-0 w-5 text-center rounded text-muted-foreground"
                 >
                   {i + 1}
                 </span>
@@ -200,6 +200,7 @@ export function ModelSearchPicker({ selectedIds, onChange }: ModelSearchPickerPr
                 variant="ghost"
                 size="icon"
                 className="h-6 w-6 shrink-0"
+                aria-label={`Remove ${id}`}
                 onClick={() => remove(id)}
               >
                 <X className="h-3.5 w-3.5" />

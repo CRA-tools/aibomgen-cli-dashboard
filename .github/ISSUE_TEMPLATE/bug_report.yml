@@ -1,0 +1,64 @@
+name: Bug Report
+description: Report something in the dashboard that is broken or behaving unexpectedly.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before reporting, check [existing issues](https://github.com/CRA-tools/AIBoMGen-cli-dashboard/issues) to avoid duplicates.
+
+  - type: input
+    id: version
+    attributes:
+      label: Dashboard version
+      description: Shown in the page footer.
+      placeholder: "e.g. 0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and operating system
+      placeholder: "e.g. Firefox 140 on Ubuntu 24.04"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: page
+    attributes:
+      label: Page or panel
+      options:
+        - Generate
+        - Completeness
+        - Validate
+        - Merge
+        - Vulnerability Scan
+        - CLI/CI page
+        - FAQ
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the model ID or attach a sample BOM if you can share it. Never paste a Hugging Face token.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include any error shown and messages from the browser console.
+    validations:
+      required: true

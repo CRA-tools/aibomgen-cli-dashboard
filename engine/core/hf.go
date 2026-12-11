@@ -26,8 +26,6 @@ func (o HFOptions) timeout() time.Duration {
 	return time.Duration(o.TimeoutSeconds) * time.Second
 }
 
-// ---------------------------------------------------------------- generate
-
 // GenerateRequest mirrors `aibomgen-cli generate`.
 type GenerateRequest struct {
 	HFOptions
@@ -163,8 +161,6 @@ func Generate(req GenerateRequest, onProgress func(Progress)) (GenerateResult, e
 	}
 	return res, nil
 }
-
-// ---------------------------------------------------------------- vuln-scan
 
 // VulnScanRequest mirrors `aibomgen-cli vuln-scan`.
 type VulnScanRequest struct {
