@@ -1,0 +1,29 @@
+# These advisories match only the deliberately vulnerable demo SBOMs
+# (web/public/examples/test-app.sbom.cdx.json and its copy in
+# engine/core/testdata), which the Merge and Vulnerability Scan examples use.
+# None of these modules is a dependency of the dashboard; govulncheck and the
+# release SBOM cover the real dependencies.
+
+[[IgnoredVulns]]
+id = "GO-2020-0017"
+reason = "dgrijalva/jwt-go, only in example SBOMs"
+
+[[IgnoredVulns]]
+id = "GO-2020-0036"
+reason = "gopkg.in/yaml.v2, only in example SBOMs"
+
+[[IgnoredVulns]]
+id = "GO-2021-0053"
+reason = "gogo/protobuf, only in example SBOMs"
+
+[[IgnoredVulns]]
+id = "GO-2021-0061"
+reason = "gopkg.in/yaml.v2, only in example SBOMs"
+
+[[IgnoredVulns]]
+id = "GO-2022-0956"
+reason = "gopkg.in/yaml.v2, only in example SBOMs"
+
+[[IgnoredVulns]]
+id = "GO-2026-5024"
+reason = "golang.org/x/sys v0.13.0 (windows only), only in example SBOMs"

@@ -1,8 +1,8 @@
 # AIBoMGen CLI: Dashboard
 
-[![CI](https://github.com/CRA-tools/AIBoMGen-cli-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/CRA-tools/AIBoMGen-cli-dashboard/actions/workflows/ci.yml)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/CRA-tools/AIBoMGen-cli-dashboard/badge)](https://scorecard.dev/viewer/?uri=github.com/CRA-tools/AIBoMGen-cli-dashboard)
-[![Release](https://img.shields.io/github/v/release/CRA-tools/AIBoMGen-cli-dashboard)](https://github.com/CRA-tools/AIBoMGen-cli-dashboard/releases/latest)
+[![CI](https://github.com/CRA-tools/aibomgen-cli-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/CRA-tools/aibomgen-cli-dashboard/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/CRA-tools/aibomgen-cli-dashboard/badge)](https://scorecard.dev/viewer/?uri=github.com/CRA-tools/aibomgen-cli-dashboard)
+[![Release](https://img.shields.io/github/v/release/CRA-tools/aibomgen-cli-dashboard)](https://github.com/CRA-tools/aibomgen-cli-dashboard/releases/latest)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 
 A fully static web dashboard for [AIBoMGen CLI](https://github.com/idlab-discover/aibomgen-cli) **v0.3.0**. The CLI's Go library is compiled to WebAssembly and runs in your browser, so the site can be hosted on GitHub Pages with no backend.

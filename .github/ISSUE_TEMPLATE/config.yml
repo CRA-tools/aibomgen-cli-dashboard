@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/CRA-tools/AIBoMGen-cli-dashboard/security/advisories/new
+    url: https://github.com/CRA-tools/aibomgen-cli-dashboard/security/advisories/new
     about: Report a security vulnerability privately using GitHub's private reporting.
   - name: Bug in aibomgen-cli itself
     url: https://github.com/idlab-discover/aibomgen-cli/issues

@@ -36,6 +36,8 @@ The first Playwright run needs a browser: `cd web && npx playwright install chro
 | OpenSSF Scorecard | main, weekly | published score and code scanning alerts |
 | Dependabot (Go, npm, Actions; 7-day cooldown) | weekly | opens update PRs |
 
+The example SBOMs in `web/public/examples` (and the test fixture copy) are deliberately vulnerable demo data. [`osv-scanner.toml`](../osv-scanner.toml) tells Scorecard's Vulnerabilities check to ignore their advisories, and the release SBOM excludes them.
+
 ## Coverage
 
 CI fails when coverage drops below a floor. Raise the floor when coverage goes up.
@@ -49,7 +51,7 @@ Web coverage is low because most panels and pages only have the end-to-end smoke
 
 ## Evidence
 
-- CI runs: [Actions](https://github.com/CRA-tools/AIBoMGen-cli-dashboard/actions)
-- Code scanning (CodeQL, Scorecard, zizmor): [Security tab](https://github.com/CRA-tools/AIBoMGen-cli-dashboard/security/code-scanning)
-- OpenSSF Scorecard: [scorecard.dev](https://scorecard.dev/viewer/?uri=github.com/CRA-tools/AIBoMGen-cli-dashboard)
-- Signed releases with SBOMs: [Releases](https://github.com/CRA-tools/AIBoMGen-cli-dashboard/releases)
+- CI runs: [Actions](https://github.com/CRA-tools/aibomgen-cli-dashboard/actions)
+- Code scanning (CodeQL, Scorecard, zizmor): [Security tab](https://github.com/CRA-tools/aibomgen-cli-dashboard/security/code-scanning)
+- OpenSSF Scorecard: [scorecard.dev](https://scorecard.dev/viewer/?uri=github.com/CRA-tools/aibomgen-cli-dashboard)
+- Signed releases with SBOMs: [Releases](https://github.com/CRA-tools/aibomgen-cli-dashboard/releases)

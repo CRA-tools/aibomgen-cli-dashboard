@@ -72,7 +72,8 @@ jobs:
       # CycloneDX SBOM from the lockfiles of what ships: npm runtime dependencies and Go modules.
       - name: Generate SBOM
         run: |
-          syft scan dir:. --exclude './web/node_modules/**' --exclude './dist/**' \
+          syft scan dir:. --exclude './web/node_modules/**' --exclude './dist/**' --exclude './.github/**' \
+            --exclude './web/public/examples/**' --exclude './engine/core/testdata/**' \
             --source-name aibomgen-cli-dashboard --source-version "$TAG" \
             -o "cyclonedx-json=dist/aibomgen-dashboard-$TAG.cdx.json"
 
@@ -95,7 +96,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           version="${TAG#v}"
-          awk -v v="${version%%-*}" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md
+          awk -v v="${version%%-*}" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ || /^\[[^]]+\]: / {f=0} f' CHANGELOG.md > notes.md
           prerelease=""
           case "$TAG" in *-*) prerelease="--prerelease" ;; esac
           gh release create "$TAG" dist/* --verify-tag --title "$TAG" --notes-file notes.md $prerelease
