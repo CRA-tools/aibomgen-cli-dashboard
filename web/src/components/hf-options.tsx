@@ -1,10 +1,17 @@
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { useHFOptions } from "@/hooks/use-hf-options";
+import { Disclosure } from "@/components/disclosure";
+import { CheckboxField } from "@/components/checkbox-field";
 
 export function HFOptionsFields({ id, hf }: { id: string; hf: ReturnType<typeof useHFOptions> }) {
   const { opts, remember, update } = hf;
+  const endpoint = opts.hf_base_url ? opts.hf_base_url.replace(/^https?:\/\//, "") : "public Hub";
   return (
+    <Disclosure
+      title="Hugging Face settings"
+      summary={`${opts.hf_token ? "Token set" : "No token"}, ${endpoint}, ${opts.hf_timeout}s timeout`}
+    >
     <div className="space-y-3">
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="space-y-1.5">
@@ -44,15 +51,10 @@ export function HFOptionsFields({ id, hf }: { id: string; hf: ReturnType<typeof 
           />
         </div>
       </div>
-      <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer select-none">
-        <input
-          type="checkbox"
-          checked={remember}
-          onChange={(e) => update(opts, e.target.checked)}
-          className="h-3.5 w-3.5 rounded border-border"
-        />
+      <CheckboxField checked={remember} onChange={(v) => update(opts, v)}>
         Remember the token in this browser tab. It is only ever sent to the Hugging Face endpoint, straight from your browser.
-      </label>
+      </CheckboxField>
     </div>
+    </Disclosure>
   );
 }

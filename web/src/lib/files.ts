@@ -27,3 +27,6 @@ export async function downloadFiles(files: BOMFile[], zipName: string) {
   for (const f of files) zip.file(f.name, f.content);
   save(await zip.generateAsync({ type: "blob" }), zipName);
 }
+
+/** Identifies a picked file, to tell when a shown result came from a different file. */
+export const fileKey = (files: File[]) => files.map((f) => `${f.name}:${f.size}:${f.lastModified}`).join("|");

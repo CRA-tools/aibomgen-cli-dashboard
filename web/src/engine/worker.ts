@@ -1,7 +1,7 @@
 // Runs the Go (WebAssembly) build of aibomgen-cli off the main thread.
 //
-// Protocol (main → worker): {type:"init", base} once, then {id, op, req}.
-// Protocol (worker → main): {type:"ready", info} | {type:"failed", error} |
+// Protocol (main to worker): {type:"init", base} once, then {id, op, req}.
+// Protocol (worker to main): {type:"ready", info} | {type:"failed", error} |
 //                           {id, progress} | {id, result} | {id, error}.
 
 type GoClass = new () => { importObject: WebAssembly.Imports; run(i: WebAssembly.Instance): Promise<void> };
@@ -13,7 +13,8 @@ async function boot(base: string) {
   await import(/* @vite-ignore */ new URL("wasm_exec.js", base).href);
   const go = new g.Go();
   const { instance } = await WebAssembly.instantiateStreaming(fetch(new URL("aibomgen.wasm", base)), go.importObject);
-  void go.run(instance); // never resolves: main() blocks to keep the exports alive
+  // main() blocks forever, so this only resolves if the Go program died (e.g. out of memory).
+  void go.run(instance).then(() => self.postMessage({ type: "failed", error: "The engine stopped. Reload the page." }));
   return JSON.parse(await g.aibomgenCall("version", "{}"));
 }
 

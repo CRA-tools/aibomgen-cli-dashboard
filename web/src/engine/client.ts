@@ -25,7 +25,12 @@ const worker = new Worker(new URL("./worker.ts", import.meta.url), { type: "modu
 worker.onmessage = (e: MessageEvent) => {
   const m = e.data;
   if (m.type === "ready") return setStatus({ state: "ready", info: m.info });
-  if (m.type === "failed") return setStatus({ state: "failed", error: m.error });
+  if (m.type === "failed") {
+    // Requests still open will never get an answer.
+    pending.forEach((p) => p.reject(new Error(m.error)));
+    pending.clear();
+    return setStatus({ state: "failed", error: m.error });
+  }
   const p = pending.get(m.id);
   if (!p) return;
   if (m.progress) return p.onProgress?.(m.progress);

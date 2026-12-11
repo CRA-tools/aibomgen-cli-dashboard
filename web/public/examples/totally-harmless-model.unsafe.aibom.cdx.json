@@ -1,0 +1,239 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:03286d8f-c326-4c3c-9d0f-1a1ed76a764d",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-11T11:46:09+01:00",
+    "lifecycles": [
+      {
+        "phase": "post-build"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "idlab-discover"
+          },
+          "authors": [
+            {
+              "name": "Wiebe Vandendriessche",
+              "email": "wiebe.vandendriessche@ugent.be"
+            }
+          ],
+          "name": "aibomgen-cli",
+          "version": "v0.3.0"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "pkg:huggingface/ykilcher/totally-harmless-model@1a4e5eb4c41effa68c950ef1ff143a203969ce8a",
+      "type": "machine-learning-model",
+      "supplier": {
+        "name": "ykilcher",
+        "url": [
+          "https://huggingface.co/ykilcher"
+        ]
+      },
+      "manufacturer": {
+        "name": "ykilcher",
+        "url": [
+          "https://huggingface.co/ykilcher"
+        ]
+      },
+      "authors": [
+        {
+          "name": "ykilcher"
+        }
+      ],
+      "group": "ykilcher",
+      "name": "ykilcher/totally-harmless-model",
+      "version": "1a4e5eb4c41effa68c950ef1ff143a203969ce8a",
+      "description": "Just a regular old model...",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "1a4e5eb4c41effa68c950ef1ff143a203969ce8a"
+        }
+      ],
+      "purl": "pkg:huggingface/ykilcher/totally-harmless-model@1a4e5eb4c41effa68c950ef1ff143a203969ce8a",
+      "externalReferences": [
+        {
+          "url": "https://huggingface.co/ykilcher/totally-harmless-model",
+          "type": "website"
+        }
+      ],
+      "properties": [
+        {
+          "name": "huggingface:lastModified",
+          "value": "2022-08-31T20:10:22.000Z"
+        },
+        {
+          "name": "huggingface:createdAt",
+          "value": "2022-08-28T10:18:50.000Z"
+        },
+        {
+          "name": "huggingface:language",
+          "value": "en"
+        },
+        {
+          "name": "huggingface:usedStorage",
+          "value": "1061909375"
+        },
+        {
+          "name": "huggingface:private",
+          "value": "false"
+        },
+        {
+          "name": "huggingface:libraryName",
+          "value": "transformers"
+        },
+        {
+          "name": "huggingface:downloads",
+          "value": "575"
+        },
+        {
+          "name": "huggingface:likes",
+          "value": "19"
+        },
+        {
+          "name": "huggingface:security:overallStatus",
+          "value": "unsafe"
+        },
+        {
+          "name": "huggingface:security:scannedFileCount",
+          "value": "4"
+        },
+        {
+          "name": "huggingface:security:unsafeFileCount",
+          "value": "1"
+        },
+        {
+          "name": "huggingface:security:cautionFileCount",
+          "value": "0"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "pkg:huggingface/ykilcher/totally-harmless-model@1a4e5eb4c41effa68c950ef1ff143a203969ce8a",
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1,
+                "value": "https://huggingface.co/api/models/ykilcher/totally-harmless-model"
+              }
+            ]
+          }
+        ]
+      },
+      "modelCard": {
+        "modelParameters": {
+          "task": "feature-extraction",
+          "architectureFamily": "distilbert",
+          "modelArchitecture": "DistilBertModel",
+          "inputs": [
+            {
+              "format": "text"
+            }
+          ],
+          "outputs": [
+            {
+              "format": "embedding"
+            }
+          ]
+        }
+      },
+      "tags": [
+        "transformers",
+        "pytorch",
+        "distilbert",
+        "feature-extraction",
+        "en",
+        "endpoints_compatible",
+        "region:us"
+      ]
+    }
+  },
+  "dependencies": [
+    {
+      "ref": "pkg:huggingface/ykilcher/totally-harmless-model@1a4e5eb4c41effa68c950ef1ff143a203969ce8a"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "hfsec-pkg:huggingface/ykilcher/totally-harmless-model@1a4e5eb4c41effa68c950ef1ff143a203969ce8a-pytorch_model.bin",
+      "id": "",
+      "source": {
+        "name": "HuggingFace Security Scanner",
+        "url": "https://huggingface.co/ykilcher/totally-harmless-model/blob/main/pytorch_model.bin"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "Cisco Foundation AI (ClamAV)"
+          },
+          "severity": "critical",
+          "method": "other"
+        },
+        {
+          "source": {
+            "name": "ProtectAI"
+          },
+          "severity": "critical",
+          "method": "other"
+        },
+        {
+          "source": {
+            "name": "HuggingFace Pickle Scanner"
+          },
+          "severity": "critical",
+          "method": "other"
+        },
+        {
+          "source": {
+            "name": "VirusTotal"
+          },
+          "severity": "high",
+          "method": "other"
+        },
+        {
+          "source": {
+            "name": "JFrog Research"
+          },
+          "severity": "critical",
+          "method": "other"
+        }
+      ],
+      "description": "Security finding in file \"pytorch_model.bin\" (overall status: unsafe). [Cisco Foundation AI (ClamAV)] Detected malware signatures: Py.Malware.CodeExec___builtin___eval_GLOBAL; [ProtectAI] This file is vulnerable to threat(s) PAIT-PYTCH-100.; [HuggingFace Pickle Scanner] This file contains imports that may be unsafe.; [VirusTotal] 2/75 engines detect it as malicious.; [JFrog Research] Pickle-based model with embedded malicious code; Pickle imports: torch.FloatStorage (innocuous), collections.OrderedDict (innocuous), torch._utils._rebuild_tensor_v2 (innocuous), __builtin__.eval (dangerous)",
+      "advisories": [
+        {
+          "title": "Cisco Foundation AI (ClamAV) report",
+          "url": "https://fdtn.ai/ai-supply-chain/hugging-face?utm_source=huggingface"
+        },
+        {
+          "title": "ProtectAI report",
+          "url": "https://insights-db.paloaltonetworks.com/models/ykilcher/totally-harmless-model/1a4e5eb4c41effa68c950ef1ff143a203969ce8a/files?blob-id=e885090f8bf7c0e0f251f54ea015b5da8f364fed\u0026utm_source=huggingface"
+        },
+        {
+          "title": "VirusTotal report",
+          "url": "https://www.virustotal.com/gui/file/2a1c1296c456e7d8922fb0731bb5a2b8e32bf3947aa79d3d1c524e5ade55b57f?utm_source=huggingface"
+        },
+        {
+          "title": "JFrog Research report",
+          "url": "https://research.jfrog.com/model-threats/pickle-malcode?utm_source=huggingface"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:huggingface/ykilcher/totally-harmless-model@1a4e5eb4c41effa68c950ef1ff143a203969ce8a"
+        }
+      ]
+    }
+  ]
+}

@@ -96,18 +96,38 @@ type DatasetValidateResult struct {
 	Warnings          []string `json:"warnings"`
 }
 
-// Validate runs validator.ValidateData, like `aibomgen-cli validate`.
+// Validate does what validator.ValidateData does (like `aibomgen-cli validate`),
+// but runs the schema check and the decode once, so it can report them separately.
 // An undecodable BOM is reported as invalid, not as an error.
 func Validate(data []byte, opts ValidateOptions) ValidateResult {
 	sev := cdx.Severity(opts.FailSeverity)
 	if sev == "" {
 		sev = cdx.SeverityMedium
 	}
-	r := validator.ValidateData(data, validator.ValidationOptions{
-		StrictMode:           opts.Strict,
-		MinCompletenessScore: opts.MinScore,
-		FailSeverity:         sev,
-	})
+
+	violations, skipped := []string(nil), "XML BOM: CycloneDX schema validation is only performed for JSON"
+	if formatOf(data) == cdx.BOMFileFormatJSON {
+		violations, skipped = validator.ValidateJSONSchema(data)
+	}
+	bom, decodeErr := DecodeBOM(data)
+	var r validator.ValidationResult
+	if decodeErr != nil {
+		r = validator.ValidationResult{Errors: []string{decodeErr.Error()}}
+	} else {
+		r = validator.Validate(bom, validator.ValidationOptions{
+			StrictMode:           opts.Strict,
+			MinCompletenessScore: opts.MinScore,
+			FailSeverity:         sev,
+		})
+	}
+	// Same merge as validator.ValidateData.
+	if len(violations) > 0 {
+		r.Valid = false
+		r.Errors = append(violations, r.Errors...)
+	}
+	if skipped != "" {
+		r.Warnings = append([]string{skipped}, r.Warnings...)
+	}
 
 	out := ValidateResult{
 		ModelID:           r.ModelID,
@@ -118,7 +138,8 @@ func Validate(data []byte, opts ValidateOptions) ValidateResult {
 		MissingRequired:   keys(r.MissingRequired),
 		MissingOptional:   keys(r.MissingOptional),
 		DatasetResults:    make(map[string]DatasetValidateResult, len(r.DatasetResults)),
-		SchemaViolations:  []string{},
+		SchemaViolations:  nonNil(violations),
+		SchemaSkipped:     skipped,
 		DuplicateRefs:     []string{},
 		DanglingRefs:      []string{},
 	}
@@ -133,13 +154,7 @@ func Validate(data []byte, opts ValidateOptions) ValidateResult {
 		}
 	}
 
-	if formatOf(data) == cdx.BOMFileFormatJSON {
-		v, skipped := validator.ValidateJSONSchema(data)
-		out.SchemaViolations, out.SchemaSkipped = nonNil(v), skipped
-	} else {
-		out.SchemaSkipped = "XML BOM: CycloneDX schema validation is only performed for JSON"
-	}
-	if bom, err := DecodeBOM(data); err == nil {
+	if decodeErr == nil {
 		out.Decoded = true
 		out.DuplicateRefs = nonNil(validator.DuplicateBOMRefs(bom))
 		out.DanglingRefs = nonNil(validator.DanglingRefs(bom))

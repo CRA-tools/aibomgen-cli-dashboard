@@ -22,7 +22,7 @@ func Version() Info {
 		for _, m := range bi.Deps {
 			if m.Path == cliModule {
 				info.AIBOMGenVersion = m.Version
-				if m.Replace != nil {
+				if m.Replace != nil && m.Replace.Version != "" {
 					info.AIBOMGenVersion = m.Replace.Version
 				}
 			}

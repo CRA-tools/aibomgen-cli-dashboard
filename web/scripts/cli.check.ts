@@ -1,0 +1,12 @@
+import assert from "node:assert";
+import { q, generateCmd, validateCmd, mergeCmd, vulnScanCmd, completenessCmd } from "../src/lib/cli.ts";
+assert.equal(q("a b's.json"), `'a b'\\''s.json'`);
+assert.equal(q("org/m@main"), "org/m@main");
+assert.equal(generateCmd(["a/b", "c/d@v1"], true, { format: "json", spec: "" }, { hf_timeout: 10, hf_base_url: "" }), "aibomgen-cli generate -m a/b -m c/d@v1");
+assert.equal(generateCmd(["a/b"], false, { format: "xml", spec: "1.6" }, { hf_token: "secret", hf_timeout: 30, hf_base_url: "https://x" }), "aibomgen-cli generate -m a/b -f xml --spec 1.6 --no-security-scan --hf-base-url https://x --hf-timeout 30");
+assert.equal(validateCmd("x.json", true, "high", 80), "aibomgen-cli validate x.json --strict --fail-severity high --min-score 0.8");
+assert.equal(validateCmd("x.json", false, "high", 0), "aibomgen-cli validate x.json");
+assert.equal(mergeCmd("s.json", ["a.json", "b.json"], false, { format: "xml", spec: "" }), "aibomgen-cli merge --sbom s.json --aibom a.json --aibom b.json -o merged.cdx.xml --no-deduplicate");
+assert.equal(vulnScanCmd("a.json", true, { format: "json", spec: "1.6" }, {}), "aibomgen-cli vuln-scan a.json --enrich --yes --spec 1.6");
+assert.equal(completenessCmd("a.json"), "aibomgen-cli completeness a.json");
+console.log("cli ok");

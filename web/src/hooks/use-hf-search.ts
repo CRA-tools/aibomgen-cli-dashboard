@@ -15,10 +15,10 @@ interface UseHFSearchResult {
 }
 
 /**
- * Debounced search hook that queries the HuggingFace Hub public API.
- * Empty query returns an empty list without calling the API.
+ * Debounced search hook that queries the Hugging Face Hub API at baseUrl
+ * (the public Hub when empty). Empty query returns an empty list without calling the API.
  */
-export function useHFSearch(query: string, debounceMs = 300): UseHFSearchResult {
+export function useHFSearch(query: string, baseUrl = "", debounceMs = 300): UseHFSearchResult {
   const [results, setResults] = useState<HFModel[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -31,15 +31,17 @@ export function useHFSearch(query: string, debounceMs = 300): UseHFSearchResult 
     const timer = setTimeout(async () => {
       // Cancel any in-flight request
       abortRef.current?.abort();
-      abortRef.current = new AbortController();
+      const ctrl = new AbortController();
+      abortRef.current = ctrl;
+      const base = baseUrl.trim().replace(/\/+$/, "") || "https://huggingface.co";
 
       setIsLoading(true);
       setError(null);
 
       try {
         const res = await fetch(
-          `https://huggingface.co/api/models?search=${encodeURIComponent(trimmed)}&limit=10&sort=downloads&direction=-1`,
-          { signal: abortRef.current.signal }
+          `${base}/api/models?search=${encodeURIComponent(trimmed)}&limit=10&sort=downloads&direction=-1`,
+          { signal: ctrl.signal }
         );
         if (!res.ok) throw new Error(`HF API error: ${res.status}`);
         const data: HFModel[] = await res.json();
@@ -49,12 +51,13 @@ export function useHFSearch(query: string, debounceMs = 300): UseHFSearchResult 
         setError((err as Error).message);
         setResults([]);
       } finally {
-        setIsLoading(false);
+        // A newer search may have started; only the current one ends the loading state.
+        if (abortRef.current === ctrl) setIsLoading(false);
       }
     }, debounceMs);
 
     return () => clearTimeout(timer);
-  }, [query, debounceMs]);
+  }, [query, baseUrl, debounceMs]);
 
   // An empty query shows nothing, without calling the API.
   if (!query.trim()) return { results: [], isLoading: false, error: null };

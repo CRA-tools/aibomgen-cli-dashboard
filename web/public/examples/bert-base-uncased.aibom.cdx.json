@@ -1,0 +1,696 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:12e23b67-5c7a-46e9-862b-283dd29c58d1",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-11T11:34:27+01:00",
+    "lifecycles": [
+      {
+        "phase": "post-build"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "idlab-discover"
+          },
+          "authors": [
+            {
+              "name": "Wiebe Vandendriessche",
+              "email": "wiebe.vandendriessche@ugent.be"
+            }
+          ],
+          "name": "aibomgen-cli",
+          "version": "v0.3.0"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "pkg:huggingface/google-bert/bert-base-uncased@86b5e0934494bd15c9632b12f734a8a67f723594",
+      "type": "machine-learning-model",
+      "supplier": {
+        "name": "google-bert",
+        "url": [
+          "https://huggingface.co/google-bert"
+        ]
+      },
+      "manufacturer": {
+        "name": "google-bert",
+        "url": [
+          "https://huggingface.co/google-bert"
+        ]
+      },
+      "authors": [
+        {
+          "name": "google-bert"
+        }
+      ],
+      "group": "google-bert",
+      "name": "google-bert/bert-base-uncased",
+      "version": "86b5e0934494bd15c9632b12f734a8a67f723594",
+      "description": "BERT is a transformers model pretrained on a large corpus of English data in a self-supervised fashion.",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "86b5e0934494bd15c9632b12f734a8a67f723594"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://huggingface.co/google-bert/bert-base-uncased/blob/86b5e0934494bd15c9632b12f734a8a67f723594/LICENSE"
+          }
+        }
+      ],
+      "purl": "pkg:huggingface/google-bert/bert-base-uncased@86b5e0934494bd15c9632b12f734a8a67f723594",
+      "externalReferences": [
+        {
+          "url": "https://huggingface.co/google-bert/bert-base-uncased",
+          "type": "website"
+        }
+      ],
+      "properties": [
+        {
+          "name": "huggingface:lastModified",
+          "value": "2024-02-19T11:06:12.000Z"
+        },
+        {
+          "name": "huggingface:createdAt",
+          "value": "2022-03-02T23:29:04.000Z"
+        },
+        {
+          "name": "huggingface:language",
+          "value": "en"
+        },
+        {
+          "name": "huggingface:usedStorage",
+          "value": "6722260570"
+        },
+        {
+          "name": "huggingface:private",
+          "value": "false"
+        },
+        {
+          "name": "huggingface:libraryName",
+          "value": "transformers"
+        },
+        {
+          "name": "huggingface:downloads",
+          "value": "30194454"
+        },
+        {
+          "name": "huggingface:likes",
+          "value": "2839"
+        },
+        {
+          "name": "huggingface:security:overallStatus",
+          "value": "safe"
+        },
+        {
+          "name": "huggingface:security:scannedFileCount",
+          "value": "16"
+        },
+        {
+          "name": "huggingface:security:unsafeFileCount",
+          "value": "0"
+        },
+        {
+          "name": "huggingface:security:cautionFileCount",
+          "value": "0"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "concludedValue": "pkg:huggingface/google-bert/bert-base-uncased@86b5e0934494bd15c9632b12f734a8a67f723594",
+            "methods": [
+              {
+                "technique": "other",
+                "confidence": 1,
+                "value": "https://huggingface.co/api/models/google-bert/bert-base-uncased"
+              }
+            ]
+          }
+        ]
+      },
+      "modelCard": {
+        "modelParameters": {
+          "task": "fill-mask",
+          "architectureFamily": "bert",
+          "modelArchitecture": "BertForMaskedLM",
+          "datasets": [
+            {
+              "ref": "pkg:huggingface/datasets/bookcorpus/bookcorpus@d917559bbe9cf49c638fc331c37c4bf239e3b637"
+            },
+            {
+              "ref": "pkg:huggingface/datasets/legacy-datasets/wikipedia@97a0b052c326b45fb68593a14972d9eed884cd17"
+            }
+          ],
+          "inputs": [
+            {
+              "format": "text"
+            }
+          ],
+          "outputs": [
+            {
+              "format": "text"
+            }
+          ]
+        },
+        "considerations": {
+          "useCases": [
+            "You can use the raw model for either masked language modeling or next sentence prediction, but it's mostly intended to\nbe fine-tuned on a downstream task. See the [model hub](https://huggingface.co/models?filter=bert) to look for\nfine-tuned versions of a task that interests you.\n\nNote that this model is primarily aimed at being fine-tuned on tasks that use the whole sentence (potentially masked)\nto make decisions, such as sequence classification, token classification or question answering. For tasks such as text\ngeneration you should look at model like GPT2."
+          ],
+          "technicalLimitations": [
+            "Even if the training data used for this model could be characterized as fairly neutral, this model can have biased\npredictions:\n\nThis bias will also affect all fine-tuned versions of this model."
+          ],
+          "ethicalConsiderations": [
+            {
+              "name": "Even if the training data used for this model could be characterized as fairly neutral, this model can have biased\npredictions:\n\nThis bias will also affect all fine-tuned versions of this model."
+            }
+          ]
+        }
+      },
+      "tags": [
+        "transformers",
+        "pytorch",
+        "tf",
+        "jax",
+        "rust",
+        "coreml",
+        "onnx",
+        "safetensors",
+        "bert",
+        "fill-mask",
+        "exbert",
+        "en",
+        "dataset:bookcorpus",
+        "dataset:wikipedia",
+        "arxiv:1810.04805",
+        "license:apache-2.0",
+        "endpoints_compatible",
+        "deploy:sagemaker",
+        "deploy:azure",
+        "region:us"
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "pkg:huggingface/datasets/bookcorpus/bookcorpus@d917559bbe9cf49c638fc331c37c4bf239e3b637",
+      "type": "data",
+      "supplier": {
+        "name": "bookcorpus",
+        "url": [
+          "https://huggingface.co/bookcorpus"
+        ]
+      },
+      "manufacturer": {
+        "name": "bookcorpus",
+        "url": [
+          "https://huggingface.co/bookcorpus"
+        ]
+      },
+      "authors": [
+        {
+          "name": "bookcorpus"
+        },
+        {
+          "name": "no-annotation"
+        }
+      ],
+      "group": "bookcorpus",
+      "name": "bookcorpus/bookcorpus",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "d917559bbe9cf49c638fc331c37c4bf239e3b637"
+        }
+      ],
+      "purl": "pkg:huggingface/datasets/bookcorpus/bookcorpus@d917559bbe9cf49c638fc331c37c4bf239e3b637",
+      "externalReferences": [
+        {
+          "url": "https://huggingface.co/datasets/bookcorpus/bookcorpus",
+          "type": "website"
+        }
+      ],
+      "properties": [
+        {
+          "name": "huggingface:createdAt",
+          "value": "2022-03-02T23:29:22.000Z"
+        },
+        {
+          "name": "huggingface:usedStorage",
+          "value": "30116665487"
+        }
+      ],
+      "data": [
+        {
+          "type": "dataset",
+          "classification": "text-generation",
+          "sensitiveData": [
+            "personal-info: Per [Bandy and Vincent (2021)](https://arxiv.org/abs/2105.05241), it is unlikely that authors were notified about data collection from their works. Discussing BookCorpus in 2016, Richard Lea wrote in The Guardian that “The only problem is that [researchers] didn’t ask” (https://www.theguardian.com/books/2016/sep/28/google-swallows-11000-novels-to-improve-ais-conversation). When notified about BookCorpus and its uses, one author from Smashwords said “it didn’t even occur to me that a machine could read my book” (https://www.theguardian.com/books/2016/sep/28/google-swallows-11000-novels-to-improve-ais-conversation).\nAuthors did not consent to the collection and use of their books. While authors on smashwords.com published their books for free, they did not consent to including their work in BookCorpus, and many books contain copyright restrictions intended to prevent redistribution. As described by Richard Lea in The Guardian (https://www.theguardian.com/books/2016/sep/28/google-swallows-11000-novels-to-improve-ais-conversation), many books in BookCorpus include: \"a copyright declaration that reserves “all rights”, specifies that the ebook is “licensed for your personal enjoyment only”, and offers the reader thanks for “respecting the hard work of this author.”' Considering these copyright declarations, authors did not explicitly consent to include their work in BookCorpus or related datasets. Using the framework of consentful tech (https://www.consentfultech.io), a consent- ful version of BookCorpus would ideally involve author consent that is Freely given, Reversible, Informed, Enthusiastic, and Specific (FRIES). It is unlikely that authors were provided with a mechanism to revoke their consent in the future or for certain uses. For example, if an author released a book for free before BookCorpus was collected, then changed the price and/or copyright after BookCorpus was collected, the book likely remained in BookCorpus. In fact, preliminary analysis suggests that this is the case for at least 438 books in BookCorpus which are no longer free to download from Smashwords, and would cost $1,182.21 to purchase as of April 2021."
+          ],
+          "description": "- **Homepage:** [https://yknzhu.wixsite.com/mbweb](https://yknzhu.wixsite.com/mbweb)\n- **Repository:** [More Information Needed](https://github.com/huggingface/datasets/blob/master/CONTRIBUTING.md#how-to-contribute-to-the-dataset-cards)\n- **Paper:** [More Information Needed](https://github.com/huggingface/datasets/blob/master/CONTRIBUTING.md#how-to-contribute-to-the-dataset-cards)\n- **Point of Contact:** [More Information Needed](https://github.com/huggingface/datasets/blob/master/CONTRIBUTING.md#how-to-contribute-to-the-dataset-cards)\n- **Size of downloaded dataset files:** 1.18 GB\n- **Size of the generated dataset:** 4.85 GB\n- **Total amount of disk used:** 6.03 GB",
+          "governance": {
+            "custodians": [
+              {
+                "organization": {
+                  "name": "bookcorpus"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "tags": [
+        "task_categories:text-generation",
+        "task_categories:fill-mask",
+        "task_ids:language-modeling",
+        "task_ids:masked-language-modeling",
+        "annotations_creators:no-annotation",
+        "language_creators:found",
+        "multilinguality:monolingual",
+        "source_datasets:original",
+        "language:en",
+        "license:unknown",
+        "size_categories:10M\u003cn\u003c100M",
+        "arxiv:2105.05241",
+        "region:us",
+        "lastModified:2024-05-03T13:48:33.000Z"
+      ]
+    },
+    {
+      "bom-ref": "pkg:huggingface/datasets/legacy-datasets/wikipedia@97a0b052c326b45fb68593a14972d9eed884cd17",
+      "type": "data",
+      "supplier": {
+        "name": "legacy-datasets",
+        "url": [
+          "https://huggingface.co/legacy-datasets"
+        ]
+      },
+      "manufacturer": {
+        "name": "legacy-datasets",
+        "url": [
+          "https://huggingface.co/legacy-datasets"
+        ]
+      },
+      "authors": [
+        {
+          "name": "legacy-datasets"
+        },
+        {
+          "name": "no-annotation"
+        }
+      ],
+      "group": "legacy-datasets",
+      "name": "legacy-datasets/wikipedia",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "97a0b052c326b45fb68593a14972d9eed884cd17"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC-BY-SA-3.0",
+            "url": "https://spdx.org/licenses/CC-BY-SA-3.0.html"
+          }
+        },
+        {
+          "license": {
+            "name": "gfdl"
+          }
+        }
+      ],
+      "purl": "pkg:huggingface/datasets/legacy-datasets/wikipedia@97a0b052c326b45fb68593a14972d9eed884cd17",
+      "externalReferences": [
+        {
+          "url": "https://huggingface.co/datasets/legacy-datasets/wikipedia",
+          "type": "website"
+        }
+      ],
+      "properties": [
+        {
+          "name": "huggingface:createdAt",
+          "value": "2022-03-02T23:29:22.000Z"
+        },
+        {
+          "name": "huggingface:usedStorage",
+          "value": "47226514922"
+        }
+      ],
+      "data": [
+        {
+          "type": "dataset",
+          "classification": "text-generation",
+          "sensitiveData": [
+            "personal-info: [More Information Needed](https://github.com/huggingface/datasets/blob/master/CONTRIBUTING.md#how-to-contribute-to-the-dataset-cards)"
+          ],
+          "description": "- **Homepage:** [https://dumps.wikimedia.org](https://dumps.wikimedia.org)\n- **Repository:** [More Information Needed](https://github.com/huggingface/datasets/blob/master/CONTRIBUTING.md#how-to-contribute-to-the-dataset-cards)\n- **Paper:** [More Information Needed](https://github.com/huggingface/datasets/blob/master/CONTRIBUTING.md#how-to-contribute-to-the-dataset-cards)\n- **Point of Contact:** [More Information Needed](https://github.com/huggingface/datasets/blob/master/CONTRIBUTING.md#how-to-contribute-to-the-dataset-cards)",
+          "governance": {
+            "custodians": [
+              {
+                "organization": {
+                  "name": "legacy-datasets"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "tags": [
+        "task_categories:text-generation",
+        "task_categories:fill-mask",
+        "task_ids:language-modeling",
+        "task_ids:masked-language-modeling",
+        "annotations_creators:no-annotation",
+        "language_creators:crowdsourced",
+        "multilinguality:multilingual",
+        "source_datasets:original",
+        "language:aa",
+        "language:ab",
+        "language:ace",
+        "language:af",
+        "language:ak",
+        "language:als",
+        "language:am",
+        "language:an",
+        "language:ang",
+        "language:ar",
+        "language:arc",
+        "language:arz",
+        "language:as",
+        "language:ast",
+        "language:atj",
+        "language:av",
+        "language:ay",
+        "language:az",
+        "language:azb",
+        "language:ba",
+        "language:bar",
+        "language:bcl",
+        "language:be",
+        "language:bg",
+        "language:bh",
+        "language:bi",
+        "language:bjn",
+        "language:bm",
+        "language:bn",
+        "language:bo",
+        "language:bpy",
+        "language:br",
+        "language:bs",
+        "language:bug",
+        "language:bxr",
+        "language:ca",
+        "language:cbk",
+        "language:cdo",
+        "language:ce",
+        "language:ceb",
+        "language:ch",
+        "language:cho",
+        "language:chr",
+        "language:chy",
+        "language:ckb",
+        "language:co",
+        "language:cr",
+        "language:crh",
+        "language:cs",
+        "language:csb",
+        "language:cu",
+        "language:cv",
+        "language:cy",
+        "language:da",
+        "language:de",
+        "language:din",
+        "language:diq",
+        "language:dsb",
+        "language:dty",
+        "language:dv",
+        "language:dz",
+        "language:ee",
+        "language:el",
+        "language:eml",
+        "language:en",
+        "language:eo",
+        "language:es",
+        "language:et",
+        "language:eu",
+        "language:ext",
+        "language:fa",
+        "language:ff",
+        "language:fi",
+        "language:fj",
+        "language:fo",
+        "language:fr",
+        "language:frp",
+        "language:frr",
+        "language:fur",
+        "language:fy",
+        "language:ga",
+        "language:gag",
+        "language:gan",
+        "language:gd",
+        "language:gl",
+        "language:glk",
+        "language:gn",
+        "language:gom",
+        "language:gor",
+        "language:got",
+        "language:gu",
+        "language:gv",
+        "language:ha",
+        "language:hak",
+        "language:haw",
+        "language:he",
+        "language:hi",
+        "language:hif",
+        "language:ho",
+        "language:hr",
+        "language:hsb",
+        "language:ht",
+        "language:hu",
+        "language:hy",
+        "language:ia",
+        "language:id",
+        "language:ie",
+        "language:ig",
+        "language:ii",
+        "language:ik",
+        "language:ilo",
+        "language:inh",
+        "language:io",
+        "language:is",
+        "language:it",
+        "language:iu",
+        "language:ja",
+        "language:jam",
+        "language:jbo",
+        "language:jv",
+        "language:ka",
+        "language:kaa",
+        "language:kab",
+        "language:kbd",
+        "language:kbp",
+        "language:kg",
+        "language:ki",
+        "language:kj",
+        "language:kk",
+        "language:kl",
+        "language:km",
+        "language:kn",
+        "language:ko",
+        "language:koi",
+        "language:krc",
+        "language:ks",
+        "language:ksh",
+        "language:ku",
+        "language:kv",
+        "language:kw",
+        "language:ky",
+        "language:la",
+        "language:lad",
+        "language:lb",
+        "language:lbe",
+        "language:lez",
+        "language:lfn",
+        "language:lg",
+        "language:li",
+        "language:lij",
+        "language:lmo",
+        "language:ln",
+        "language:lo",
+        "language:lrc",
+        "language:lt",
+        "language:ltg",
+        "language:lv",
+        "language:lzh",
+        "language:mai",
+        "language:mdf",
+        "language:mg",
+        "language:mh",
+        "language:mhr",
+        "language:mi",
+        "language:min",
+        "language:mk",
+        "language:ml",
+        "language:mn",
+        "language:mr",
+        "language:mrj",
+        "language:ms",
+        "language:mt",
+        "language:mus",
+        "language:mwl",
+        "language:my",
+        "language:myv",
+        "language:mzn",
+        "language:na",
+        "language:nah",
+        "language:nan",
+        "language:nap",
+        "language:nds",
+        "language:ne",
+        "language:new",
+        "language:ng",
+        "language:nl",
+        "language:nn",
+        "language:no",
+        "language:nov",
+        "language:nrf",
+        "language:nso",
+        "language:nv",
+        "language:ny",
+        "language:oc",
+        "language:olo",
+        "language:om",
+        "language:or",
+        "language:os",
+        "language:pa",
+        "language:pag",
+        "language:pam",
+        "language:pap",
+        "language:pcd",
+        "language:pdc",
+        "language:pfl",
+        "language:pi",
+        "language:pih",
+        "language:pl",
+        "language:pms",
+        "language:pnb",
+        "language:pnt",
+        "language:ps",
+        "language:pt",
+        "language:qu",
+        "language:rm",
+        "language:rmy",
+        "language:rn",
+        "language:ro",
+        "language:ru",
+        "language:rue",
+        "language:rup",
+        "language:rw",
+        "language:sa",
+        "language:sah",
+        "language:sat",
+        "language:sc",
+        "language:scn",
+        "language:sco",
+        "language:sd",
+        "language:se",
+        "language:sg",
+        "language:sgs",
+        "language:sh",
+        "language:si",
+        "language:sk",
+        "language:sl",
+        "language:sm",
+        "language:sn",
+        "language:so",
+        "language:sq",
+        "language:sr",
+        "language:srn",
+        "language:ss",
+        "language:st",
+        "language:stq",
+        "language:su",
+        "language:sv",
+        "language:sw",
+        "language:szl",
+        "language:ta",
+        "language:tcy",
+        "language:tdt",
+        "language:te",
+        "language:tg",
+        "language:th",
+        "language:ti",
+        "language:tk",
+        "language:tl",
+        "language:tn",
+        "language:to",
+        "language:tpi",
+        "language:tr",
+        "language:ts",
+        "language:tt",
+        "language:tum",
+        "language:tw",
+        "language:ty",
+        "language:tyv",
+        "language:udm",
+        "language:ug",
+        "language:uk",
+        "language:ur",
+        "language:uz",
+        "language:ve",
+        "language:vec",
+        "language:vep",
+        "language:vi",
+        "language:vls",
+        "language:vo",
+        "language:vro",
+        "language:wa",
+        "language:war",
+        "language:wo",
+        "language:wuu",
+        "language:xal",
+        "language:xh",
+        "language:xmf",
+        "language:yi",
+        "language:yo",
+        "language:yue",
+        "language:za",
+        "language:zea",
+        "language:zh",
+        "language:zu",
+        "license:cc-by-sa-3.0",
+        "license:gfdl",
+        "size_categories:n\u003c1K",
+        "region:us",
+        "lastModified:2024-03-11T18:16:32.000Z"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:huggingface/google-bert/bert-base-uncased@86b5e0934494bd15c9632b12f734a8a67f723594",
+      "dependsOn": [
+        "pkg:huggingface/datasets/bookcorpus/bookcorpus@d917559bbe9cf49c638fc331c37c4bf239e3b637",
+        "pkg:huggingface/datasets/legacy-datasets/wikipedia@97a0b052c326b45fb68593a14972d9eed884cd17"
+      ]
+    },
+    {
+      "ref": "pkg:huggingface/datasets/bookcorpus/bookcorpus@d917559bbe9cf49c638fc331c37c4bf239e3b637"
+    },
+    {
+      "ref": "pkg:huggingface/datasets/legacy-datasets/wikipedia@97a0b052c326b45fb68593a14972d9eed884cd17"
+    }
+  ]
+}
