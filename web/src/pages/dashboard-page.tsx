@@ -16,7 +16,8 @@ export function DashboardPage() {
   // A BOM sent from one tool to another (e.g. Generate to Validate): the target panel loads it as its file.
   const [handoff, setHandoff] = useState<{ tab: string; file: File } | null>(null);
   const send = (to: string, file: File) => {
-    setHandoff({ tab: to, file });
+    // A fresh File each time, so the target panel takes it even if it was sent before.
+    setHandoff({ tab: to, file: new File([file], file.name, { lastModified: file.lastModified }) });
     setTab(to);
   };
   const sendBOM = (to: string, bom: BOMFile) => send(to, new File([bom.content], bom.name));

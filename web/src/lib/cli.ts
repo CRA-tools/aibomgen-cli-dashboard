@@ -45,10 +45,11 @@ export function mergeCmd(sbom: string, aiboms: string[], dedup: boolean, output:
   ].join(" ");
 }
 
-export function vulnScanCmd(file: string, enrich: boolean, output: Output, hf: HFOptions): string {
+// Without -o the CLI overwrites the input in its own format, so name the output when it differs.
+export function vulnScanCmd(file: string, enrich: boolean, output: Output, hf: HFOptions, outName?: string): string {
   return [
     CLI, "vuln-scan", q(file),
-    ...(enrich ? ["--enrich", "--yes", ...(output.spec ? ["--spec", output.spec] : [])] : []),
+    ...(enrich ? ["--enrich", "--yes", ...(outName && outName !== file ? ["-o", q(outName)] : []), ...(output.spec ? ["--spec", output.spec] : [])] : []),
     ...hfFlags(hf),
   ].join(" ");
 }

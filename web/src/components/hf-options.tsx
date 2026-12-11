@@ -47,7 +47,7 @@ export function HFOptionsFields({ id, hf }: { id: string; hf: ReturnType<typeof 
             min={1}
             max={300}
             value={opts.hf_timeout}
-            onChange={(e) => update({ ...opts, hf_timeout: Number(e.target.value) })}
+            onChange={(e) => update({ ...opts, hf_timeout: Math.max(0, Math.round(Number(e.target.value)) || 0) })}
           />
         </div>
       </div>

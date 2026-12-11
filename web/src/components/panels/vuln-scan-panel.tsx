@@ -21,10 +21,6 @@ import type { ComponentScan, Finding, VulnScanResult } from "@/lib/types";
 const severityClass = (severity?: string) =>
   ["critical", "high"].includes(severity?.toLowerCase() ?? "") ? "text-destructive" : "text-muted-foreground";
 
-const SEVERITY_RANK: Record<string, number> = { critical: 0, high: 1, medium: 2, low: 3, info: 4, none: 5 };
-const bySeverity = (a: Finding, b: Finding) =>
-  (SEVERITY_RANK[a.severity?.toLowerCase()] ?? 6) - (SEVERITY_RANK[b.severity?.toLowerCase()] ?? 6);
-
 function FindingRow({ f }: { f: Finding }) {
   return (
     <div className="flex items-start gap-2 rounded-md border px-4 py-3 text-xs">
@@ -72,7 +68,8 @@ function ComponentCard({ comp }: { comp: ComponentScan }) {
           )}
           {count > 0 ? (
             <div className="max-h-64 overflow-y-auto space-y-1.5 pr-1">
-              {[...comp.vulnerabilities].sort(bySeverity).map((f, i) => <FindingRow key={i} f={f} />)}
+              {/* The engine already sorts findings by severity. */}
+              {comp.vulnerabilities.map((f, i) => <FindingRow key={i} f={f} />)}
             </div>
           ) : !comp.error ? (
             <p className="text-xs text-muted-foreground">No findings from any scanner.</p>
@@ -181,7 +178,7 @@ export function VulnScanPanel({ hf, incoming }: { hf: ReturnType<typeof useHFOpt
             {data.components.map((c, i) => <ComponentCard key={i} comp={c} />)}
           </div>
           {data.enriched && <BOMPreview file={data.enriched} title="Updated BOM with vulnerabilities" />}
-          <CliCommand command={vulnScanCmd(file[0]?.name ?? "aibom.cdx.json", enrich, output, hf.opts)} />
+          <CliCommand command={vulnScanCmd(file[0]?.name ?? "aibom.cdx.json", enrich, output, hf.opts, data.enriched?.name)} />
         </>
       )}
     </form>

@@ -25,12 +25,7 @@ const worker = new Worker(new URL("./worker.ts", import.meta.url), { type: "modu
 worker.onmessage = (e: MessageEvent) => {
   const m = e.data;
   if (m.type === "ready") return setStatus({ state: "ready", info: m.info });
-  if (m.type === "failed") {
-    // Requests still open will never get an answer.
-    pending.forEach((p) => p.reject(new Error(m.error)));
-    pending.clear();
-    return setStatus({ state: "failed", error: m.error });
-  }
+  if (m.type === "failed") return fail(m.error);
   const p = pending.get(m.id);
   if (!p) return;
   if (m.progress) return p.onProgress?.(m.progress);
@@ -38,7 +33,14 @@ worker.onmessage = (e: MessageEvent) => {
   if (m.error !== undefined) p.reject(new Error(m.error));
   else p.resolve(m.result);
 };
-worker.onerror = (e) => setStatus({ state: "failed", error: e.message || "engine worker crashed" });
+worker.onerror = (e) => fail(e.message || "engine worker crashed");
+
+function fail(error: string) {
+  // Requests still open will never get an answer.
+  pending.forEach((p) => p.reject(new Error(error)));
+  pending.clear();
+  setStatus({ state: "failed", error });
+}
 // Resolve public/ assets against the page, so the site works from any sub-path.
 worker.postMessage({ type: "init", base: new URL(import.meta.env.BASE_URL, document.baseURI).href });
 
