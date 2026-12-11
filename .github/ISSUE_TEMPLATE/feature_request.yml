@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Check [existing issues](https://github.com/CRA-tools/AIBoMGen-cli-dashboard/issues) before submitting to avoid duplicates.
+        Check [existing issues](https://github.com/CRA-tools/aibomgen-cli-dashboard/issues) before submitting to avoid duplicates.
 
   - type: textarea
     id: problem

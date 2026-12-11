@@ -18,5 +18,5 @@ First versioned release. Embeds aibomgen-cli v0.3.0.
 - Signed releases with a CycloneDX SBOM, a cosign signature and build provenance; GitHub Pages deploys from releases only.
 - Requirements, architecture, engine API, testing and release documentation in `docs/`.
 
-[Unreleased]: https://github.com/CRA-tools/AIBoMGen-cli-dashboard/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/CRA-tools/AIBoMGen-cli-dashboard/releases/tag/v0.1.0
+[Unreleased]: https://github.com/CRA-tools/aibomgen-cli-dashboard/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/CRA-tools/aibomgen-cli-dashboard/releases/tag/v0.1.0

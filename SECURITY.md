@@ -26,7 +26,7 @@ Bugs in the AIBOM logic itself usually belong to [aibomgen-cli](https://github.c
 
 Please do not open public GitHub issues for suspected security vulnerabilities.
 
-Report it privately via GitHub's private vulnerability reporting: <https://github.com/CRA-tools/AIBoMGen-cli-dashboard/security/advisories/new>. Include:
+Report it privately via GitHub's private vulnerability reporting: <https://github.com/CRA-tools/aibomgen-cli-dashboard/security/advisories/new>. Include:
 
 - a clear description of the issue
 - affected versions or commits

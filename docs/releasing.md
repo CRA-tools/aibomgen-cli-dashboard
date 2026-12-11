@@ -34,7 +34,7 @@ A tag with a suffix, such as `vX.Y.Z-rc.1`, publishes a pre-release with all the
 
 ```bash
 TAG=vX.Y.Z
-gh release download "$TAG" -R CRA-tools/AIBoMGen-cli-dashboard
+gh release download "$TAG" -R CRA-tools/aibomgen-cli-dashboard
 
 # Checksums
 sha256sum -c checksums.txt
@@ -42,9 +42,9 @@ sha256sum -c checksums.txt
 # Signature: signed by this repository's release workflow, for this tag
 cosign verify-blob checksums.txt \
   --bundle checksums.txt.sigstore.json \
-  --certificate-identity "https://github.com/CRA-tools/AIBoMGen-cli-dashboard/.github/workflows/release.yml@refs/tags/$TAG" \
+  --certificate-identity "https://github.com/CRA-tools/aibomgen-cli-dashboard/.github/workflows/release.yml@refs/tags/$TAG" \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 
 # Build provenance
-gh attestation verify "aibomgen-dashboard-$TAG.zip" -R CRA-tools/AIBoMGen-cli-dashboard
+gh attestation verify "aibomgen-dashboard-$TAG.zip" -R CRA-tools/aibomgen-cli-dashboard
 ```
