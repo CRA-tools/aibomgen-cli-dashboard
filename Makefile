@@ -1,13 +1,17 @@
 # Build the aibomgen-cli WebAssembly engine and the static web dashboard.
 
-.PHONY: wasm test dev build preview clean
+.PHONY: wasm test e2e dev build preview clean
 
 wasm: ## Compile engine/ to web/public/aibomgen.wasm and copy Go's wasm_exec.js
 	cd engine && GOOS=js GOARCH=wasm go build -trimpath -ldflags="-s -w" -o ../web/public/aibomgen.wasm .
 	cp "$$(go env GOROOT)/lib/wasm/wasm_exec.js" web/public/wasm_exec.js
 
-test: ## Run engine tests (native, no browser needed)
+test: web/node_modules ## Engine tests (native) and web unit tests
 	cd engine && go test ./...
+	cd web && npm test
+
+e2e: build ## Playwright smoke test against the production build
+	cd web && npm run test:e2e
 
 web/node_modules: web/package-lock.json
 	cd web && npm ci
