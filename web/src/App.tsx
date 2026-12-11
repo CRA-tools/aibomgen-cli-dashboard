@@ -113,7 +113,7 @@ export function App() {
             <img src="./eu_co_funded_en.jpg" alt="Co-funded by the European Union" width={180} height={60} className="h-12 w-auto object-contain" />
             <img src="./cracy-blue-bg.png" alt="CRACy, cra-cy.eu" width={120} height={48} className="h-10 w-auto object-contain" />
           </div>
-          <p>&copy; {new Date().getFullYear()} IDLab - imec, Ghent University.</p>
+          <p>&copy; {new Date().getFullYear()} IDLab - imec, Ghent University. Dashboard v{import.meta.env.APP_VERSION}.</p>
         </div>
       </footer>
     </div>
