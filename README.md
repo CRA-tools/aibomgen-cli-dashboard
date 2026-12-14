@@ -1,12 +1,14 @@
 # AIBoMGen CLI: Dashboard
 
-[![CI](https://github.com/CRA-tools/aibomgen-cli-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/CRA-tools/aibomgen-cli-dashboard/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/CRA-tools/aibomgen-cli-dashboard/ci.yml?branch=main&label=CI)](https://github.com/CRA-tools/aibomgen-cli-dashboard/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/CRA-tools/aibomgen-cli-dashboard/badge)](https://scorecard.dev/viewer/?uri=github.com/CRA-tools/aibomgen-cli-dashboard)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18157/badge)](https://www.bestpractices.dev/projects/18157)
 [![OpenSSF Baseline](https://www.bestpractices.dev/projects/18157/baseline)](https://www.bestpractices.dev/projects/18157/baseline-1)
 [![SLSA 2](https://slsa.dev/images/gh-badge-level2.svg)](docs/releasing.md#verifying-a-release)
+[![Go version](https://img.shields.io/github/go-mod/go-version/CRA-tools/aibomgen-cli-dashboard?filename=engine%2Fgo.mod&logo=go)](engine/go.mod)
+[![Dashboard](https://img.shields.io/website?url=https%3A%2F%2Fcra-tools.github.io%2Faibomgen-cli-dashboard%2F&label=dashboard)](https://cra-tools.github.io/aibomgen-cli-dashboard/)
 [![Release](https://img.shields.io/github/v/release/CRA-tools/aibomgen-cli-dashboard)](https://github.com/CRA-tools/aibomgen-cli-dashboard/releases/latest)
-[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
+[![License](https://img.shields.io/github/license/CRA-tools/aibomgen-cli-dashboard)](LICENSE)
 
 A fully static web dashboard for [AIBoMGen CLI](https://github.com/idlab-discover/aibomgen-cli) **v0.3.1**. The CLI's Go library is compiled to WebAssembly and runs in your browser, so the site can be hosted on GitHub Pages with no backend.
 
