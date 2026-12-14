@@ -29,7 +29,7 @@ A fully static web dashboard for [AIBoMGen CLI](https://github.com/idlab-discove
 | [docs/api.md](docs/api.md) | Engine API: the operations, their requests and results |
 | [docs/testing.md](docs/testing.md) | Test layers, quality and supply-chain checks, coverage |
 | [docs/releasing.md](docs/releasing.md) | Cutting a release and verifying its signature, SBOM and provenance |
-| [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CHANGELOG.md](CHANGELOG.md) | How to contribute, report a vulnerability, and what changed |
+| [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [Releases](https://github.com/CRA-tools/aibomgen-cli-dashboard/releases) | How to contribute, report a vulnerability, and what changed |
 
 ## AIBoMGen Ecosystem
 

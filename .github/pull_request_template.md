@@ -15,5 +15,5 @@ Closes #<!-- issue number, or remove this line if not applicable -->
 - [ ] `make test` and `make build` pass locally
 - [ ] `cd web && npm run lint` passes
 - [ ] Tests added or updated for behaviour changes
-- [ ] CHANGELOG.md updated under Unreleased
+- [ ] PR title says what changed for users (it goes into the release notes)
 - [ ] README or docs/ updated if user-facing behaviour or the engine API changed
