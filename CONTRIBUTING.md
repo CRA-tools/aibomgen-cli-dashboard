@@ -27,7 +27,7 @@ See [docs/architecture.md](docs/architecture.md) for how the pieces fit together
 - The dashboard mirrors aibomgen-cli. Never offer an option the CLI lacks; build CLI commands shown to users with the helpers in [`web/src/lib/cli.ts`](web/src/lib/cli.ts).
 - Use theme tokens from `web/src/index.css`, not hex values or raw Tailwind palette colours.
 - Update `README.md` and `docs/` when user-facing behaviour or the engine API changes.
-- Add a line under `Unreleased` in [CHANGELOG.md](CHANGELOG.md).
+- Give the pull request a title that says what changed for users: it becomes a line in the release notes.
 
 ## Pull Request Checklist
 
