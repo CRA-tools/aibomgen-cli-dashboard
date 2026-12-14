@@ -20,7 +20,7 @@ const INSTALL = [
     value: "release",
     tab: "Release archive",
     label: "Linux amd64 shown; pick the archive for your platform on the releases page",
-    command: `curl -L https://github.com/idlab-discover/aibomgen-cli/releases/download/v0.3.0/aibomgen-cli_0.3.0_linux_amd64.tar.gz | tar -xz aibomgen-cli
+    command: `curl -L https://github.com/idlab-discover/aibomgen-cli/releases/download/v0.3.1/aibomgen-cli_0.3.1_linux_amd64.tar.gz | tar -xz aibomgen-cli
 sudo mv aibomgen-cli /usr/local/bin/`,
   },
   {

@@ -2,10 +2,11 @@
 
 [![CI](https://github.com/CRA-tools/aibomgen-cli-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/CRA-tools/aibomgen-cli-dashboard/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/CRA-tools/aibomgen-cli-dashboard/badge)](https://scorecard.dev/viewer/?uri=github.com/CRA-tools/aibomgen-cli-dashboard)
+[![SLSA 2](https://slsa.dev/images/gh-badge-level2.svg)](docs/releasing.md#verifying-a-release)
 [![Release](https://img.shields.io/github/v/release/CRA-tools/aibomgen-cli-dashboard)](https://github.com/CRA-tools/aibomgen-cli-dashboard/releases/latest)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 
-A fully static web dashboard for [AIBoMGen CLI](https://github.com/idlab-discover/aibomgen-cli) **v0.3.0**. The CLI's Go library is compiled to WebAssembly and runs in your browser, so the site can be hosted on GitHub Pages with no backend.
+A fully static web dashboard for [AIBoMGen CLI](https://github.com/idlab-discover/aibomgen-cli) **v0.3.1**. The CLI's Go library is compiled to WebAssembly and runs in your browser, so the site can be hosted on GitHub Pages with no backend.
 
 - Your BOM files never leave your machine.
 - Model and dataset metadata, and Hugging Face security scan results, are fetched straight from your browser to the Hugging Face Hub (or the endpoint you set). An optional HF token is only sent there.
@@ -45,7 +46,7 @@ This repository is part of the broader AIBoMGen ecosystem for generating, analyz
 
 ## Development
 
-Requirements: Go 1.27.1 or newer (required by aibomgen-cli v0.3.0; `go` fetches the pinned patched toolchain from `engine/go.mod` itself), Node.js 26 (LTS), `make`.
+Requirements: Go 1.27.1 or newer (required by aibomgen-cli v0.3.1; `go` fetches the pinned patched toolchain from `engine/go.mod` itself), Node.js 26 (LTS), `make`.
 
 ```bash
 make dev      # build engine/ to web/public/aibomgen.wasm, then start Vite on http://localhost:5173
