@@ -1,5 +1,5 @@
 // The aibomgen-cli command that does what a dashboard run just did, so visitors can copy it into CI.
-// Flag names mirror cmd/aibomgen-cli in aibomgen-cli v0.3.0; keep in sync when upgrading.
+// Flag names mirror cmd/aibomgen-cli in aibomgen-cli v0.3.1; keep in sync when upgrading.
 import type { HFOptions, Output, Severity } from "@/lib/types";
 
 const CLI = "aibomgen-cli";

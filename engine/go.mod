@@ -6,7 +6,7 @@ toolchain go1.27.5
 
 require (
 	github.com/CycloneDX/cyclonedx-go v0.12.0
-	github.com/idlab-discover/aibomgen-cli v0.3.0
+	github.com/idlab-discover/aibomgen-cli v0.3.1
 )
 
 require (

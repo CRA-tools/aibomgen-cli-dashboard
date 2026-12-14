@@ -1,6 +1,6 @@
 # Engine API
 
-The engine is aibomgen-cli v0.3.0 compiled to WebAssembly. It has one entry point and six operations. Requests and results are JSON. Field names below are the JSON names; the Go types in [`engine/core`](../engine/core) are the source of truth (`cd engine && go doc -all ./core`), and [`web/src/lib/types.ts`](../web/src/lib/types.ts) mirrors them for the web app.
+The engine is aibomgen-cli v0.3.1 compiled to WebAssembly. It has one entry point and six operations. Requests and results are JSON. Field names below are the JSON names; the Go types in [`engine/core`](../engine/core) are the source of truth (`cd engine && go doc -all ./core`), and [`web/src/lib/types.ts`](../web/src/lib/types.ts) mirrors them for the web app.
 
 ## Entry point
 

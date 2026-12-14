@@ -17,7 +17,7 @@ flowchart LR
       W["worker.ts"]
       Exec["wasm_exec.js (Go runtime glue)"]
       Wasm["aibomgen.wasm<br/>engine/main.go + engine/core"]
-      Lib["aibomgen-cli v0.3.0<br/>pkg/aibomgen/*"]
+      Lib["aibomgen-cli v0.3.1<br/>pkg/aibomgen/*"]
     end
   end
   HF[("Hugging Face Hub<br/>or configured endpoint")]

@@ -36,7 +36,7 @@ The first Playwright run needs a browser: `cd web && npx playwright install chro
 | OpenSSF Scorecard | main, weekly | published score and code scanning alerts |
 | Dependabot (Go, npm, Actions; 7-day cooldown) | weekly | opens update PRs |
 
-The example SBOMs in `web/public/examples` (and the test fixture copy) are deliberately vulnerable demo data. [`osv-scanner.toml`](../osv-scanner.toml) tells Scorecard's Vulnerabilities check to ignore their advisories, and the release SBOM excludes them.
+The example SBOMs in `web/public/examples` (and the test fixture copy) are deliberately vulnerable demo data. An `osv-scanner.toml` next to each ([examples](../web/public/examples/osv-scanner.toml), [fixture](../engine/core/testdata/osv-scanner.toml)) tells osv-scanner and Scorecard's Vulnerabilities check to ignore their advisories; osv-scanner only reads the config in the scanned file's own directory. The release SBOM excludes them.
 
 ## Coverage
 

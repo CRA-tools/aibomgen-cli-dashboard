@@ -1,4 +1,4 @@
-// Package core wraps the public aibomgen-cli v0.3.0 packages behind a small,
+// Package core wraps the public aibomgen-cli v0.3.1 packages behind a small,
 // byte/JSON-oriented API that the WebAssembly bridge (../main.go) exposes to
 // the browser. Everything here is plain Go and is tested natively.
 package core

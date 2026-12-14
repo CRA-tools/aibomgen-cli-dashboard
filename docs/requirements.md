@@ -4,7 +4,7 @@ The dashboard lets people try [aibomgen-cli](https://github.com/idlab-discover/a
 
 ## Functional requirements
 
-Each tool mirrors one aibomgen-cli v0.3.0 command. The dashboard never offers an option the CLI lacks.
+Each tool mirrors one aibomgen-cli v0.3.1 command. The dashboard never offers an option the CLI lacks.
 
 | ID | Requirement | CLI equivalent | Verified by |
 | --- | --- | --- | --- |
